@@ -11,3 +11,18 @@ PUBLIC_BUCKET_URI = "https://ssen-smart-meter.portaljs.com/"
 binding = "SSEN_BUCKET"
 bucket_name = "ssen-smart-meter"
 jurisdiction = "eu"
+
+# Live worker (ssen-smart-meter-prod.datopian.workers.dev). Deploy with:
+#   wrangler deploy --env production
+[env.production]
+name = "ssen-smart-meter-prod"
+compatibility_date = "2024-07-11"
+workers_dev = true
+
+[env.production.vars]
+PUBLIC_BUCKET_URI = "https://ssen-smart-meter-prod.portaljs.com/"
+
+[[env.production.r2_buckets]]
+binding = "SSEN_BUCKET"
+bucket_name = "ssen-smart-meter-prod"
+jurisdiction = "eu"
